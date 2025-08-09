@@ -1,148 +1,399 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Under 1999</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background-color: #fff8f9;
-            color: #333;
-        }
-        header {
-            background-color: #ffb6c1;
-            padding: 1rem;
-            text-align: center;
-        }
-        header h1 {
-            margin: 0;
-            color: #fff;
-        }
-        nav {
-            display: flex;
-            justify-content: center;
-            background-color: #f8a5b0;
-        }
-        nav a {
-            color: white;
-            padding: 1rem;
-            text-decoration: none;
-        }
-        nav a:hover {
-            background-color: #ff8fa3;
-        }
-        .hero {
-            text-align: center;
-            padding: 2rem;
-            background-color: #ffe4e9;
-        }
-        .hero img {
-            width: 100%;
-            max-width: 600px;
-            border-radius: 10px;
-        }
-        .section-title {
-            text-align: center;
-            margin: 2rem 0 1rem 0;
-            color: #ff4d6d;
-        }
-        .products {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-            padding: 0 1rem 2rem;
-        }
-        .product {
-            background: white;
-            border-radius: 10px;
-            padding: 1rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            text-align: center;
-        }
-        .product img {
-            width: 100%;
-            height: auto;
-            border-radius: 10px;
-        }
-        .product h3 {
-            margin: 0.5rem 0;
-            color: #ff4d6d;
-        }
-        .product p {
-            margin: 0.25rem 0;
-        }
-        .buy-btn {
-            background-color: #ff4d6d;
-            color: white;
-            padding: 0.5rem 1rem;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-        .buy-btn:hover {
-            background-color: #e63950;
-        }
-        footer {
-            background-color: #f8a5b0;
-            color: white;
-            text-align: center;
-            padding: 1rem;
-        }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Under 1999 — Fashion & Beauty</title>
+  <meta name="description" content="Affordable fashion & beauty — everything under 1999" />
+  <style>
+    :root{
+      --pink:#ff527a;
+      --soft:#fff0f3;
+      --muted:#6b6b6b;
+      --card-bg:#ffffff;
+      --radius:14px;
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Arial,sans-serif;
+      background:linear-gradient(180deg,var(--soft),#fff);
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .site{
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:18px;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:16px;
+      background:linear-gradient(90deg,var(--pink),#ff82a7);
+      color:white;
+      border-radius:var(--radius);
+      margin-bottom:18px;
+    }
+    .brand {
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;
+      height:56px;
+      border-radius:12px;
+      background:rgba(255,255,255,0.15);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      font-size:18px;
+      letter-spacing:0.6px;
+    }
+    h1{margin:0;font-size:20px}
+    p.slogan{margin:0;opacity:.95;font-size:13px}
+
+    .hero{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:12px;
+      margin:18px 0;
+      padding:18px;
+      background:linear-gradient(180deg,#fff,#fff0f6);
+      border-radius:12px;
+      align-items:center;
+    }
+    .hero-top{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .hero .big{
+      flex:1 1 260px;
+      min-width:260px;
+    }
+    .hero img{
+      width:100%;
+      border-radius:12px;
+      box-shadow:0 6px 22px rgba(0,0,0,0.08);
+    }
+    .cta{
+      display:inline-block;
+      margin-top:10px;
+      background:var(--pink);
+      color:white;
+      padding:10px 14px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:600;
+    }
+
+    .filters{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:8px;
+    }
+    .chip{
+      background:white;
+      padding:8px 10px;
+      border-radius:10px;
+      font-size:13px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.06);
+      cursor:default;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:14px;
+      margin:18px 0 28px;
+    }
+
+    .card{
+      background:var(--card-bg);
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 8px 24px rgba(16,16,16,0.06);
+      transition:transform .18s ease,box-shadow .18s ease;
+      display:flex;
+      flex-direction:column;
+    }
+    .card:hover{ transform:translateY(-6px); box-shadow:0 18px 36px rgba(16,16,16,0.12) }
+
+    .card .thumb{
+      aspect-ratio: 4/3;
+      width:100%;
+      background:#f6f6f6;
+      display:block;
+      object-fit:cover;
+    }
+
+    .card .body{
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      flex:1;
+    }
+    .title{
+      font-weight:700;
+      font-size:15px;
+      color:#222;
+      margin:0;
+      line-height:1.1;
+    }
+    .muted{color:var(--muted);font-size:13px;margin:0}
+    .price{
+      font-weight:800;
+      color:var(--pink);
+      font-size:16px;
+    }
+
+    .actions{
+      margin-top:auto;
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .btn{
+      flex:1;
+      background:var(--pink);
+      color:white;
+      border:none;
+      padding:10px 12px;
+      border-radius:10px;
+      text-align:center;
+      text-decoration:none;
+      font-weight:700;
+      display:inline-block;
+    }
+    .btn.secondary{
+      background:#fff;
+      color:#333;
+      border:1px solid #eee;
+    }
+
+    footer{
+      margin-top:26px;
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+      padding:18px;
+    }
+
+    /* small helpers */
+    .tag{background:#fff8fb;padding:6px 8px;border-radius:8px;color:var(--pink);font-weight:700;font-size:12px}
+    @media (min-width:900px){
+      .hero{grid-template-columns:1fr 420px}
+      .hero img{height:220px;object-fit:cover}
+    }
+  </style>
 </head>
 <body>
+  <div class="site">
     <header>
-        <h1>Under 1999</h1>
-        <p>Affordable Beauty & Accessories</p>
+      <div class="brand">
+        <div class="logo">U1999</div>
+        <div>
+          <h1>Under 1999</h1>
+          <p class="slogan">Everything beautiful — under 1999</p>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div class="tag">Fast WhatsApp Orders</div>
+      </div>
     </header>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#shop">Shop</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-    </nav><section class="hero" id="home">
-    <img src="https://via.placeholder.com/600x300.png?text=Your+Banner+Here" alt="Banner" />
-    <h2>Everything You Love, Under 1999!</h2>
-</section>
 
-<h2 class="section-title" id="shop">Our Top Picks</h2>
-<div class="products">
-    <div class="product">
-        <img src="https://via.placeholder.com/200.png?text=Product+1" alt="Product 1">
-        <h3>Lip Gloss</h3>
-        <p>Rs. 199</p>
-        <button class="buy-btn">Buy Now</button>
+    <section class="hero" aria-label="Hero">
+      <div class="big">
+        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=9d2d26f1b121b6b6c4f8f0f0a2c1a3e8" alt="Under 1999 banner" />
+      </div>
+      <div>
+        <h2 style="margin:0 0 8px">Fashion + Beauty — Ready to shop</h2>
+        <p style="margin:0;color:var(--muted)">Sample catalog — swap images & prices with your own anytime.</p>
+
+        <div class="filters" style="margin-top:12px">
+          <div class="chip">New arrivals</div>
+          <div class="chip">Under 999</div>
+          <div class="chip">Accessories</div>
+          <div class="chip">Makeup</div>
+        </div>
+
+        <a class="cta" href="#shop">Shop Now</a>
+      </div>
+    </section>
+
+    <h3 id="shop" style="margin:10px 0 8px">Top picks</h3>
+    <div class="grid">
+      <!-- 1 -->
+      <article class="card">
+        <img class="thumb" src="https://images.unsplash.com/photo-1543163521-1bf539c55f29?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=6fe5c8b8a3b4b2e2d0a6e8a9e8f5b2c0" alt="Lip Gloss">
+        <div class="body">
+          <p class="title">Shimmer Lip Gloss</p>
+          <p class="muted">Glossy, non-sticky</p>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="price">Rs. 199</div>
+            <div class="muted">Stock: 24</div>
+          </div>
+          <div class="actions">
+            <!-- REPLACE 923XXXXXXXXX with your number -->
+            <a class="btn" href="https://wa.me/923XXXXXXXXX?text=I%20want%20to%20buy%20Shimmer%20Lip%20Gloss" target="_blank" rel="noopener">Buy Now</a>
+            <a class="btn secondary" href="#" onclick="alert('Saved to wishlist')">♡</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="card">
+        <img class="thumb" src="https://images.unsplash.com/photo-1556228720-0b3b6f1b8d9b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=5e0d9a5f4a3a2a5db3c7ab2c9e8d5b6a" alt="Beauty Blender">
+        <div class="body">
+          <p class="title">Blending Sponge</p>
+          <p class="muted">Soft & long-lasting</p>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="price">Rs. 77</div>
+            <div class="muted">Stock: 40</div>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://wa.me/923XXXXXXXXX?text=I%20want%20to%20buy%20Blending%20Sponge" target="_blank" rel="noopener">Buy Now</a>
+            <a class="btn secondary" href="#" onclick="alert('Saved to wishlist')">♡</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="card">
+        <img class="thumb" src="https://images.unsplash.com/photo-1490367532201-b9bc1dc483f6?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=e5a8bff9ad3bd1e4b7a2b7a1d6c0e8f7" alt="Earrings">
+        <div class="body">
+          <p class="title">Dangle Earrings</p>
+          <p class="muted">Gold-plated fashion</p>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="price">Rs. 350</div>
+            <div class="muted">Stock: 12</div>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://wa.me/923XXXXXXXXX?text=I%20want%20to%20buy%20Dangle%20Earrings" target="_blank" rel="noopener">Buy Now</a>
+            <a class="btn secondary" href="#" onclick="alert('Saved to wishlist')">♡</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="card">
+        <img class="thumb" src="https://images.unsplash.com/photo-1520975919638-8e6b0f9d66b0?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=7b4a6c3a2f1b8c9d6e0f6a5b2c3d4e1f" alt="Sunglasses">
+        <div class="body">
+          <p class="title">Retro Sunglasses</p>
+          <p class="muted">UV protection, stylish</p>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="price">Rs. 899</div>
+            <div class="muted">Stock: 8</div>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://wa.me/923XXXXXXXXX?text=I%20want%20to%20buy%20Retro%20Sunglasses" target="_blank" rel="noopener">Buy Now</a>
+            <a class="btn secondary" href="#" onclick="alert('Saved to wishlist')">♡</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="card">
+        <img class="thumb" src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=be5b1a7d4f4b9c6d7e6b3c2a1f0e9d8c" alt="Handbag">
+        <div class="body">
+          <p class="title">Mini Handbag</p>
+          <p class="muted">Faux leather, compact</p>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="price">Rs. 1,499</div>
+            <div class="muted">Stock: 6</div>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://wa.me/923XXXXXXXXX?text=I%20want%20to%20buy%20Mini%20Handbag" target="_blank" rel="noopener">Buy Now</a>
+            <a class="btn secondary" href="#" onclick="alert('Saved to wishlist')">♡</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="card">
+        <img class="thumb" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3c8f6c7b5a9d4f1c2b6a8d9e0b1c2f3a" alt="Matte Lipstick">
+        <div class="body">
+          <p class="title">Matte Lipstick - Maroon</p>
+          <p class="muted">Long-wear pigment</p>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="price">Rs. 155</div>
+            <div class="muted">Stock: 30</div>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://wa.me/923XXXXXXXXX?text=I%20want%20to%20buy%20Matte%20Lipstick%20Maroon" target="_blank" rel="noopener">Buy Now</a>
+            <a class="btn secondary" href="#" onclick="alert('Saved to wishlist')">♡</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7 -->
+      <article class="card">
+        <img class="thumb" src="https://images.unsplash.com/photo-1515548214763-3a48e3f0b5d8?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=6b9c2a4f5a8e3d1c4b7a9f0d2c3e4b5a" alt="Nail Polish">
+        <div class="body">
+          <p class="title">Gel Nail Polish</p>
+          <p class="muted">Gloss finish, fast dry</p>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="price">Rs. 249</div>
+            <div class="muted">Stock: 18</div>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://wa.me/923XXXXXXXXX?text=I%20want%20to%20buy%20Gel%20Nail%20Polish" target="_blank" rel="noopener">Buy Now</a>
+            <a class="btn secondary" href="#" onclick="alert('Saved to wishlist')">♡</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 8 -->
+      <article class="card">
+        <img class="thumb" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=2f3d4e5b6c7a8d9e0b1c2f3a4d5e6b7c" alt="Scarf">
+        <div class="body">
+          <p class="title">Silk Scarf</p>
+          <p class="muted">Lightweight & printed</p>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="price">Rs. 499</div>
+            <div class="muted">Stock: 10</div>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://wa.me/923XXXXXXXXX?text=I%20want%20to%20buy%20Silk%20Scarf" target="_blank" rel="noopener">Buy Now</a>
+            <a class="btn secondary" href="#" onclick="alert('Saved to wishlist')">♡</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 9 -->
+      <article class="card">
+        <img class="thumb" src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=9f8e7d6c5b4a3918273645a3b2c1d0e9" alt="Compact Mirror">
+        <div class="body">
+          <p class="title">Compact Mirror</p>
+          <p class="muted">LED light + pocket size</p>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="price">Rs. 299</div>
+            <div class="muted">Stock: 20</div>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://wa.me/923XXXXXXXXX?text=I%20want%20to%20buy%20Compact%20Mirror" target="_blank" rel="noopener">Buy Now</a>
+            <a class="btn secondary" href="#" onclick="alert('Saved to wishlist')">♡</a>
+          </div>
+        </div>
+      </article>
     </div>
-    <div class="product">
-        <img src="https://via.placeholder.com/200.png?text=Product+2" alt="Product 2">
-        <h3>Beauty Blender</h3>
-        <p>Rs. 77</p>
-        <button class="buy-btn">Buy Now</button>
-    </div>
-    <div class="product">
-        <img src="https://via.placeholder.com/200.png?text=Product+3" alt="Product 3">
-        <h3>Blush Stick</h3>
-        <p>Rs. 255</p>
-        <button class="buy-btn">Buy Now</button>
-    </div>
-</div>
 
-<h2 class="section-title" id="about">About Us</h2>
-<section style="padding: 0 1rem 2rem; text-align: center;">
-    <p>We believe beauty should be affordable for everyone. At Under 1999, you’ll find top-quality makeup, skincare, and accessories without breaking the bank.</p>
-</section>
-
-<h2 class="section-title" id="contact">Contact Us</h2>
-<section style="padding: 0 1rem 2rem; text-align: center;">
-    <p>WhatsApp: <a href="https://wa.me/923000000000" target="_blank">Click to Chat</a></p>
-    <p>Email: under1999@example.com</p>
-    <p>Follow us on <a href="#">Instagram</a> & <a href="#">Facebook</a></p>
-</section>
-
-<footer>
-    <p>&copy; 2025 Under 1999. All rights reserved.</p>
-</footer>
-
+    <footer>
+      <div style="margin-bottom:8px">Questions? <a href="https://wa.me/923XXXXXXXXX" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+      <div>&copy; <strong>Under 1999</strong> — Affordable fashion & beauty</div>
+    </footer>
+  </div>
 </body>
 </html>
